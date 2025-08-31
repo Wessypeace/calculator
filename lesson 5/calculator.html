@@ -1,0 +1,101 @@
+<html>
+    <head>
+        <link  rel="stylesheet" type="text/css" href="style.css">
+    </head>
+    <body>
+        <table border="1">
+            <tr>
+                <td colspan="4">
+                    <input type="text" id="inputBox" value="0"/>
+                </td>
+            </tr>
+            <tr>
+                <td class="digitButton" onclick="digitBtnPressed(7)">7</td>
+                <td class="digitButton" onclick="digitBtnPressed(8)">8</td>
+                <td class="digitButton" onclick="digitBtnPressed(9)">9</td>
+                <td class="operatorButton" onclick="operatorBtnPressed('*')">x</td>
+            </tr>
+            <tr>
+                <td class="digitButton" onclick="digitBtnPressed(4)">4</td>
+                <td class="digitButton" onclick="digitBtnPressed(5)">5</td>
+                <td class="digitButton" onclick="digitBtnPressed(6)">6</td>
+                <td class="operatorButton" onclick="operatorBtnPressed('-')">-</td>
+            </tr>
+            <tr>
+                <td class="digitButton" onclick="digitBtnPressed(1)">1</td>
+                <td class="digitButton" onclick="digitBtnPressed(2)">2</td>
+                <td class="digitButton" onclick="digitBtnPressed(3)">3</td>
+                <td class="operatorButton" onclick="operatorBtnPressed('+')">+</td>
+            </tr>
+            <tr>
+                <td class="digitButton" colspan="2" onclick="digitBtnPressed(0)">0</td>
+
+                <td class="ACButton" onclick="btnACPressed()">AC</td>
+                <td class="operatorButton" onclick="operatorBtnPressed('/')">/</td>
+            </tr>
+            <tr>
+                <td class="operatorButton" colspan="4" onclick="equalsBtnPressed()">=</td>
+            </tr>
+        </table>
+
+        <script>
+            var newLine = true; //Boolean variable. Determines if the next thing the user types should be on the new line
+            var value1 = 0;
+            var currentOperator = "";
+
+            //Event handler for when any digit button is pressed
+            function digitBtnPressed(number){
+                if(newLine){
+                    document.getElementById("inputBox").value = number;
+                    newLine = false;
+                } else{
+                var currentValue = document.getElementById("inputBox").value;
+                document.getElementById("inputBox").value = currentValue + number;
+                }
+            }
+
+            //Event handler for when the AC button is pressed
+      function btnACPressed(){
+        document.getElementById("inputBox").value = "0";
+        newLine = true;
+        value1 = 0;
+        currentOperator = "";
+      }
+
+      //Event handler for when an operator button is pressed
+      function operatorBtnPressed(operator) {
+        value1 = parseFloat(document.getElementById("inputBox").value);
+        currentOperator = operator;
+        newLine = true;
+      }
+
+            //Event handler for equals to button
+            function equalsBtnPressed(){
+                var value2 = parseFloat(document.getElementById("inputBox").value);
+                var finalTotal;
+
+                switch(currentOperator){
+                    case "+":
+                        finalTotal = value1 + value2;
+                        break;
+                    case "-":
+                        finalTotal = value1 - value2;
+                        break;
+                    case "/":
+                        finalTotal = value1 / value2;
+                        break;
+                    case "*":
+                        finalTotal = value1 * value2;
+                        break;
+                    default:
+                        finalTotal = value2          
+                }
+                document.getElementById("inputBox").value = finalTotal;
+
+                newLine = true; //Set newLine to true so that the next digit pressed will start a new line
+                value1 = 0;
+                currentOperator = "";
+            }
+        </script>
+    </body>
+</html>>
